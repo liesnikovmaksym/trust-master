@@ -2,6 +2,8 @@
 
 Прототип для самостійного завдання 3 (Proof of Concept).
 
+**Демо:** https://trustmaster.onrender.com (безкоштовний хостинг засинає без запитів, перше відкриття може тривати до хвилини). Вхід у демо-акаунти в один клік на сторінці /login.
+
 ## Стек
 
 - **client/**: React 19, TypeScript, Vite, SCSS-модулі (`*.module.scss`), Redux Toolkit (стан сценарію), TanStack React Query (запити до API)
