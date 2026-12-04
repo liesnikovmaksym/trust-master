@@ -9,7 +9,8 @@
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "prisma:migrate": "prisma migrate dev",
     "prisma:seed": "prisma db seed",
-    "prisma:studio": "prisma studio"
+    "prisma:studio": "prisma studio",
+    "start:prod": "prisma migrate deploy && tsx prisma/seed.ts --if-empty && node dist/index.js"
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"

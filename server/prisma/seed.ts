@@ -274,6 +274,8 @@ async function seedFriendsDemo() {
 async function main() {
   if (process.argv.includes('--orders-only')) return seedDemoOrders();
   if (process.argv.includes('--friends-demo')) return seedFriendsDemo();
+  // на хостингу сід запускається при кожному старті, але заповнює лише порожню базу
+  if (process.argv.includes('--if-empty') && (await prisma.master.count()) > 0) return console.log('seed: database not empty, skipped');
   await prisma.event.deleteMany();
   await prisma.completedDeal.deleteMany();
   await prisma.order.deleteMany();
