@@ -1,4 +1,4 @@
-# CI: при кожному push і pull request у main перевіряє, що проєкт ставиться, проходить перевірку типів і збирається.
+# CI: при кожному push і pull request у main перевіряє проєкт: тести сервера й клієнта, типи, збірка.
 # Render (render.yaml, autoDeployTrigger: checksPass) викладає новий коміт лише після успішної перевірки.
 name: CI
 
@@ -9,14 +9,41 @@ on:
     branches: [main]
 
 jobs:
-  build:
+  test-and-build:
     runs-on: ubuntu-latest
+
+    # окрема PostgreSQL для тестів API
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: trustmaster
+          POSTGRES_PASSWORD: trustmaster
+          POSTGRES_DB: trustmaster_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U trustmaster"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      TEST_DATABASE_URL: postgresql://trustmaster:trustmaster@localhost:5432/trustmaster_test?schema=public
+
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
           cache: npm
       - run: npm ci
-      - name: Типи і збірка (prisma generate, tsc, vite build)
+      - name: Prisma Client
+        run: npx prisma generate
+        working-directory: server
+      - name: Тести сервера (юніт і API з базою)
+        run: npm run test -w server
+      - name: Тести клієнта
+        run: npm run test -w client
+      - name: Типи і збірка
         run: npm run build
