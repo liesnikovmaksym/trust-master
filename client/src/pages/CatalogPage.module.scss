@@ -1,0 +1,50 @@
+@use '@/styles/tokens' as *;
+
+.filters {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 20px;
+
+  > :nth-child(3),
+  > :nth-child(4) {
+    grid-column: span 2;
+  }
+  @include md {
+    > :nth-child(3),
+    > :nth-child(4) {
+      grid-column: auto;
+    }
+    grid-template-columns: repeat(3, 1fr) auto;
+    align-items: end;
+  }
+}
+
+.check {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 0 4px;
+  font-weight: 600;
+  cursor: pointer;
+
+  input {
+    width: 20px;
+    height: 20px;
+    accent-color: $navy;
+  }
+}
+
+.count {
+  margin-bottom: 16px;
+  color: $muted;
+}
+
+.empty {
+  padding: 48px 24px;
+  text-align: center;
+  background: $surface;
+  border: 1px dashed $line;
+  border-radius: $radius;
+}

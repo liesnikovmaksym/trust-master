@@ -1,0 +1,94 @@
+@use '@/styles/tokens' as *;
+
+.box {
+  margin: 0 0 24px;
+  padding: 20px;
+  border: 1px solid rgb(46 125 79 / 0.35);
+  border-radius: $radius;
+  background: $ok-bg;
+
+  h2 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 4px;
+    color: $ok;
+    font-size: 1.25rem;
+
+    svg {
+      flex-shrink: 0;
+    }
+  }
+  ul {
+    display: grid;
+    gap: 12px;
+    margin: 12px 0;
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    padding: 14px 16px;
+    border-radius: $radius-sm;
+    background: $surface;
+  }
+}
+
+.lead {
+  margin: 0;
+  color: $muted;
+  font-size: 15px;
+}
+
+.top {
+  display: grid;
+  gap: 2px;
+}
+
+.meta {
+  color: $muted;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.quote {
+  margin: 10px 0 0;
+  padding: 10px 14px;
+  border-radius: $radius-sm;
+  background: $bg;
+
+  p {
+    margin: 0;
+  }
+  footer {
+    margin-top: 6px;
+    color: $muted;
+    font-size: 13px;
+  }
+}
+
+.photos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+
+  img {
+    display: block;
+    width: 72px;
+    height: 72px;
+    border-radius: 8px;
+    object-fit: cover;
+  }
+}
+
+.noReview {
+  margin: 8px 0 0;
+  color: $muted;
+  font-size: 14px;
+}
+
+.manage {
+  color: $ok;
+  font-size: 14px;
+  font-weight: 600;
+}

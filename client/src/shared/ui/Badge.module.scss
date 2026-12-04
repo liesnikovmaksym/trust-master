@@ -1,0 +1,36 @@
+@use '@/styles/tokens' as *;
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+
+  svg {
+    width: 15px;
+    height: 15px;
+    flex: none;
+  }
+}
+
+.ok {
+  background: $ok-bg;
+  color: $ok;
+}
+.warn {
+  background: $warn-bg;
+  color: $warn;
+}
+.neutral {
+  background: $surface-2;
+  color: $muted;
+}
+.navy {
+  background: rgb(20 33 61 / 0.08);
+  color: $navy;
+}

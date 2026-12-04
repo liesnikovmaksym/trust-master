@@ -1,0 +1,44 @@
+@use '@/styles/tokens' as *;
+
+.stats {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 32px;
+  @include md {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  div {
+    padding: 20px;
+    background: $surface;
+    border: 1px solid $line;
+    border-radius: $radius;
+  }
+  span {
+    display: block;
+    font-size: 14px;
+    color: $muted;
+  }
+  strong {
+    font-family: $font-heading;
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: $navy;
+  }
+}
+
+.group {
+  margin-bottom: 32px;
+
+  h2 {
+    margin: 0;
+    font-size: 1.4rem;
+  }
+  h2 span {
+    color: $muted;
+    font-weight: 400;
+  }
+  p {
+    margin: 4px 0 16px;
+  }
+}

@@ -1,0 +1,253 @@
+@use '@/styles/tokens' as *;
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin-top: 8px;
+
+  h1 {
+    margin: 0;
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+  }
+}
+
+.main {
+  display: grid;
+  gap: 16px;
+  align-content: start;
+}
+
+.h2 {
+  font-size: 1.4rem;
+  margin: 0;
+}
+
+.h4 {
+  margin: 20px 0 4px;
+  font-size: 1rem;
+}
+
+.action {
+  display: grid;
+  gap: 16px;
+
+  p {
+    margin: 0;
+  }
+}
+
+.form {
+  display: grid;
+  gap: 16px;
+}
+
+.row2 {
+  display: grid;
+  gap: 16px;
+  @include md {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: flex-end;
+}
+
+.updText {
+  margin: 4px 0;
+  color: $ink;
+  white-space: pre-line;
+}
+
+.progress {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin: 24px 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-top: 12px;
+    border-top: 4px solid $line;
+    color: $muted;
+    font-size: 15px;
+    font-weight: 600;
+    @include md {
+      flex-direction: row;
+      align-items: center;
+    }
+  }
+  b {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    flex: none;
+    border-radius: 50%;
+    border: 2px solid $line;
+    background: $surface;
+    font-size: 14px;
+  }
+  [data-state='done'] {
+    border-color: $ok;
+    color: $ink;
+    b {
+      background: $ok;
+      border-color: $ok;
+      color: #fff;
+    }
+  }
+  [data-state='now'] {
+    border-color: $amber;
+    color: $navy;
+    b {
+      border-color: $amber;
+      background: rgb(232 163 23 / 0.18);
+    }
+  }
+}
+
+.sum {
+  display: grid;
+  gap: 8px;
+  margin: 16px 0 0;
+
+  div {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  dt {
+    color: $muted;
+  }
+  dd {
+    margin: 0;
+  }
+}
+
+.total {
+  font-weight: 600;
+  dt {
+    color: $ink !important;
+  }
+}
+
+.act {
+  padding: 24px;
+  background: $surface;
+  border: 1px solid $line;
+  border-radius: $radius;
+
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  header strong {
+    display: block;
+    font-family: $font-heading;
+    font-size: 1.25rem;
+    color: $navy;
+  }
+  header span {
+    font-size: 14px;
+    color: $muted;
+  }
+  dl {
+    display: grid;
+    gap: 12px 24px;
+    margin: 0;
+    @include md {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  dt {
+    font-size: 14px;
+    color: $muted;
+  }
+  dd {
+    margin: 0;
+  }
+}
+
+.wide {
+  grid-column: 1 / -1;
+}
+
+.compact {
+  padding: 16px;
+  font-size: 15px;
+
+  header {
+    margin-bottom: 12px;
+  }
+  dl {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.journalTitle {
+  margin-bottom: 24px;
+}
+
+.works {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding-left: 20px;
+
+  li::marker {
+    color: $muted;
+  }
+}
+
+.commentStatus {
+  margin: 4px 0 8px;
+}
+
+.actPhotos {
+  margin-top: 16px;
+}
+
+.error {
+  margin: 0;
+  color: #b3261e;
+  font-size: 15px;
+}
+
+// Згода показати угоду друзям
+.sharePanel {
+  display: grid;
+  gap: 12px;
+  margin: 16px 0;
+  padding: 16px 20px;
+  border: 1px solid $line;
+  border-radius: $radius;
+  background: $surface;
+
+  @include md {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 24px;
+  }
+  strong {
+    color: $navy;
+  }
+  p {
+    margin: 4px 0 0;
+    color: $muted;
+    font-size: 15px;
+  }
+}

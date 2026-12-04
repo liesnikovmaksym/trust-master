@@ -1,0 +1,187 @@
+@use '@/styles/tokens' as *;
+
+// Спільні блоки сторінок
+.section {
+  padding: 72px 0;
+  @include md {
+    padding: 96px 0;
+  }
+}
+
+.sectionTight {
+  padding: 40px 0 24px;
+}
+
+.eyebrow {
+  display: inline-block;
+  margin-bottom: 12px;
+  font-weight: 600;
+  color: $warn;
+}
+
+.lead {
+  font-size: 1.15rem;
+  color: $muted;
+  max-width: 62ch;
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 32px;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 36px;
+
+  h2,
+  h1 {
+    margin: 0;
+  }
+}
+
+.grid3 {
+  display: grid;
+  gap: 16px;
+  @include md {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  @include lg {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.grid2 {
+  display: grid;
+  gap: 16px;
+  @include md {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.panel {
+  padding: 24px;
+  background: $surface;
+  border: 1px solid $line;
+  border-radius: $radius;
+
+  h3 {
+    margin-bottom: 8px;
+  }
+  p:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.iconBox {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 16px;
+  border-radius: 12px;
+  background: rgb(232 163 23 / 0.16);
+  color: $navy;
+}
+
+.band {
+  background: $navy;
+  color: rgb(255 255 255 / 0.82);
+
+  h2,
+  h3 {
+    color: #fff;
+  }
+}
+
+.muted {
+  color: $muted;
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: $muted;
+  text-decoration: none;
+  font-weight: 600;
+  @include hover {
+    color: $navy;
+  }
+}
+
+.steps {
+  counter-reset: step;
+  display: grid;
+  gap: 16px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  @include md {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  @include lg {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  li {
+    counter-increment: step;
+    padding: 24px;
+    background: $surface;
+    border: 1px solid $line;
+    border-radius: $radius;
+
+    &::before {
+      content: counter(step);
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      margin-bottom: 16px;
+      border-radius: 50%;
+      background: $navy;
+      color: $amber;
+      font-family: $font-heading;
+      font-weight: 600;
+    }
+    h3 {
+      margin-bottom: 8px;
+    }
+    p {
+      margin: 0;
+      color: $muted;
+    }
+  }
+}
+
+.formula {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  font-family: $font-heading;
+  font-size: clamp(1.3rem, 3vw, 2rem);
+  color: #fff;
+
+  span {
+    color: $amber;
+  }
+  small {
+    display: block;
+    font-family: $font-body;
+    font-size: 14px;
+    color: rgb(255 255 255 / 0.65);
+  }
+}
+
+.prose {
+  max-width: 72ch;
+
+  h2 {
+    margin-top: 1.6em;
+    font-size: 1.6rem;
+  }
+  li {
+    margin-bottom: 0.4em;
+  }
+}

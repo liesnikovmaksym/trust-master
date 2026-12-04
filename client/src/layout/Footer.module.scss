@@ -1,0 +1,58 @@
+@use '@/styles/tokens' as *;
+
+.footer {
+  margin-top: 0;
+  background: $navy;
+  color: rgb(255 255 255 / 0.78);
+  padding: 56px 0 calc(28px + env(safe-area-inset-bottom));
+}
+
+.grid {
+  display: grid;
+  gap: 32px;
+  @include md {
+    grid-template-columns: 1.4fr 1fr 1fr 1fr;
+  }
+}
+
+.brand {
+  color: #fff;
+  font-family: $font-heading;
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.title {
+  color: #fff;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    text-decoration: none;
+    transition: color 160ms ease;
+    @include hover {
+      color: $amber;
+    }
+  }
+}
+
+.bottom {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  justify-content: space-between;
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 1px solid rgb(255 255 255 / 0.15);
+  font-size: 14px;
+}

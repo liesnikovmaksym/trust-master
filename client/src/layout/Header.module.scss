@@ -1,0 +1,236 @@
+@use '@/styles/tokens' as *;
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgb(247 245 240 / 0.92);
+  backdrop-filter: saturate(1.4) blur(10px);
+  border-bottom: 1px solid $line;
+  padding-top: env(safe-area-inset-top);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  min-height: 68px;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: $font-heading;
+  font-size: 22px;
+  font-weight: 600;
+  color: $navy;
+  text-decoration: none;
+  min-height: 44px;
+}
+
+.mark {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: $navy;
+  color: $amber;
+}
+
+.nav {
+  display: none;
+  gap: 4px;
+  margin-left: 12px;
+  @include lg {
+    display: flex;
+  }
+}
+
+.link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 12px;
+  color: $ink;
+  text-decoration: none;
+  font-weight: 600;
+  white-space: nowrap;
+
+  &::after {
+    content: '';
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 8px;
+    height: 2px;
+    background: $amber;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 200ms $ease-out;
+  }
+  @include hover {
+    &::after {
+      transform: scaleX(1);
+    }
+  }
+  &[aria-current='page'] {
+    color: $navy;
+    &::after {
+      transform: scaleX(1);
+    }
+  }
+}
+
+.actions {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  @include lg {
+    display: flex;
+  }
+}
+
+.chats {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: $navy;
+  transition: background-color 160ms ease;
+
+  @include hover {
+    background: $surface-2;
+  }
+  &[aria-current='page'] {
+    background: $surface-2;
+  }
+  b {
+    position: absolute;
+    top: 4px;
+    right: 2px;
+    display: grid;
+    place-items: center;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    border: 2px solid $surface;
+    border-radius: 999px;
+    background: $amber;
+    color: $navy;
+    font-size: 11px;
+    line-height: 1;
+  }
+}
+
+.dot {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 10px;
+  height: 10px;
+  border: 2px solid $surface;
+  border-radius: 50%;
+  background: $amber;
+}
+
+.burger {
+  position: relative;
+  margin-left: auto;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: $navy;
+  cursor: pointer;
+  @include lg {
+    display: none;
+  }
+}
+
+.sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  padding: calc(env(safe-area-inset-top) + 12px) 20px calc(env(safe-area-inset-bottom) + 24px);
+  background: $bg;
+  overscroll-behavior: contain;
+  opacity: 0;
+  transform: translateY(-8px);
+  pointer-events: none;
+  visibility: hidden;
+  transition:
+    opacity 200ms $ease-out,
+    transform 200ms $ease-out,
+    visibility 0s linear 200ms;
+
+  &[data-open='true'] {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+    visibility: visible;
+    transition:
+      opacity 220ms $ease-out,
+      transform 220ms $ease-out;
+  }
+}
+
+.sheetTop {
+  display: flex;
+  align-items: center;
+  min-height: 56px;
+}
+
+.sheetNav {
+  display: grid;
+  margin-top: 16px;
+
+  a {
+    display: flex;
+    align-items: center;
+    min-height: 56px;
+    border-bottom: 1px solid $line;
+    font-family: $font-heading;
+    font-size: 22px;
+    color: $navy;
+    text-decoration: none;
+  }
+}
+
+.sheetActions {
+  display: grid;
+  gap: 12px;
+  margin-top: auto;
+}
+
+.who {
+  display: none;
+  @media (min-width: 1200px) {
+    display: inline-flex;
+  }
+  align-items: center;
+  gap: 8px;
+  padding: 0 8px;
+  color: $navy;
+  font-weight: 600;
+  line-height: 1.1;
+  white-space: nowrap;
+
+  small {
+    display: block;
+    font-size: 12px;
+    font-weight: 400;
+    color: $muted;
+  }
+}

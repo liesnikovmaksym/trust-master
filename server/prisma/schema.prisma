@@ -1,0 +1,258 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Category {
+  id      String   @id @default(cuid())
+  slug    String   @unique
+  name    String
+  sort    Int      @default(0)
+  masters Master[]
+}
+
+model Master {
+  id              String          @id @default(cuid())
+  slug            String          @unique
+  name            String
+  district        String
+  categoryId      String
+  category        Category        @relation(fields: [categoryId], references: [id])
+  verified        Boolean         @default(true)  // Дія / BankID (у POC прапорець)
+  starRating      Float?                          // зірки, перенесені з інших сайтів
+  externalReviews Int             @default(0)     // відгуки без прив'язки до угод
+  yearsExperience Int
+  priceFrom       Int                             // грн за м2 або за виклик
+  priceUnit       String
+  bio             String
+  responseHours   Int             @default(2)
+  phoneTail       String                          // останні цифри, телефон у демо не показується повністю
+  joinedAt        DateTime
+  deals           CompletedDeal[]
+  orders          Order[]
+  user            User?
+  chats           Chat[]
+}
+
+model CompletedDeal {
+  id               String   @id @default(cuid())
+  masterId         String
+  master           Master   @relation(fields: [masterId], references: [id], onDelete: Cascade)
+  title            String
+  district         String
+  amount           Int
+  paymentConfirmed Boolean  // true: підтверджено оплатою, false: офлайн-розрахунок
+  repeatClient     Boolean  @default(false)
+  visual           String   // ключ ілюстрації до/після
+  reviewRating     Int?
+  reviewText       String?
+  completedAt      DateTime
+  reviewWrittenAt  DateTime? // коли замовник написав відгук (не раніше ніж через 7 днів після акта)
+  reviewPublishAt  DateTime? // коли відгук стане видимим: випадково через 14-28 днів або раніше кнопкою Показати
+  orderId          String?  @unique // угода, закрита актом на платформі
+  reviewPhotos     ReviewPhoto[]
+  order            Order?   @relation(fields: [orderId], references: [id], onDelete: SetNull)
+}
+
+enum Role {
+  CUSTOMER
+  MASTER
+}
+
+model User {
+  id           String   @id @default(cuid())
+  role         Role
+  name         String
+  email        String   @unique
+  passwordHash String
+  token        String   @unique // токен входу для POC
+  masterId     String?  @unique
+  master       Master?  @relation(fields: [masterId], references: [id], onDelete: Cascade)
+  orders       Order[]
+  chats        Chat[]
+  friendsA     Friendship[] @relation("FriendA")
+  friendsB     Friendship[] @relation("FriendB")
+  inviteToken  String?  @unique // особисте посилання-запрошення в друзі; оновлення робить старе недійсним
+  createdAt    DateTime @default(now())
+}
+
+model TestSession {
+  id          String   @id @default(cuid())
+  participant String?  // код учасника P1..P5, без персональних даних
+  seed        Int
+  userAgent   String?
+  createdAt   DateTime @default(now())
+  events      Event[]
+  orders      Order[]
+}
+
+model Event {
+  id        String      @id @default(cuid())
+  sessionId String
+  session   TestSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  type      String
+  path      String?
+  payload   Json?
+  createdAt DateTime    @default(now())
+
+  @@index([sessionId, createdAt])
+}
+
+enum PaymentMethod {
+  PLATFORM // оплата через платформу, кошти утримуються до акта
+  DIRECT   // отримати телефон і домовитися самому
+}
+
+enum OrderStatus {
+  HELD          // оплачено, кошти утримуються, майстер ще не підтвердив готовність
+  IN_PROGRESS   // майстер приступив до роботи
+  ACT_SUBMITTED // майстер надіслав акт, чекає підтвердження замовника
+  COMPLETED     // акт підтверджено, кошти виплачено майстру
+  DIRECT        // домовленість напряму, поза платформою
+}
+
+enum UpdateKind {
+  CREATED
+  PAID
+  DIRECT
+  READY
+  STAGE
+  ACT_SUBMITTED
+  ACT_RETURNED
+  ACT_CONFIRMED
+  PAYOUT
+  REVIEW_WRITTEN
+  REVIEW_SHOWN
+}
+
+model OrderUpdate {
+  id        String     @id @default(cuid())
+  orderId   String
+  order     Order      @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  kind      UpdateKind
+  text      String?
+  createdAt DateTime   @default(now())
+  photos    StagePhoto[]
+
+  @@index([orderId, createdAt])
+}
+
+enum PhotoPhase {
+  BEFORE // до початку етапу
+  DURING // під час
+  AFTER  // після
+}
+
+model StagePhoto {
+  id        String      @id @default(cuid())
+  updateId  String
+  update    OrderUpdate @relation(fields: [updateId], references: [id], onDelete: Cascade)
+  phase     PhotoPhase
+  mime      String
+  data      Bytes
+  createdAt DateTime    @default(now())
+
+  @@index([updateId])
+}
+
+model Act {
+  id             String    @id @default(cuid())
+  orderId        String    @unique
+  order          Order     @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  worksDone      String
+  materials      String?
+  area           Int?
+  amount         Int
+  warrantyMonths Int
+  submittedAt    DateTime  @default(now())
+  confirmedAt    DateTime?
+}
+
+model Order {
+  id            String        @id @default(cuid())
+  number        Int           @default(autoincrement())
+  sessionId     String
+  session       TestSession   @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  masterId      String
+  master        Master        @relation(fields: [masterId], references: [id])
+  description   String
+  area          Int?
+  price         Int
+  serviceFee    Int
+  total         Int
+  paymentMethod PaymentMethod
+  status        OrderStatus
+  preferredDate String?
+  createdAt     DateTime      @default(now())
+  customerId    String?
+  customer      User?         @relation(fields: [customerId], references: [id], onDelete: SetNull)
+  paidOutAt     DateTime?
+  // згода замовника показати цю угоду (і відгук після публікації) своїм друзям; за замовчуванням вимкнено
+  shareWithFriends Boolean   @default(false)
+  updates       OrderUpdate[]
+  act           Act?
+  deal          CompletedDeal?
+}
+
+// Фото до відгуку замовника. Видно публічно лише разом з опублікованим відгуком.
+model ReviewPhoto {
+  id        String        @id @default(cuid())
+  dealId    String
+  deal      CompletedDeal @relation(fields: [dealId], references: [id], onDelete: Cascade)
+  mime      String
+  data      Bytes
+  createdAt DateTime      @default(now())
+
+  @@index([dealId])
+}
+
+// Чат замовника з майстром до оплати. Телефони й посилання в повідомленнях приховуються.
+model Chat {
+  id             String        @id @default(cuid())
+  customerId     String
+  customer       User          @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  masterId       String
+  master         Master        @relation(fields: [masterId], references: [id], onDelete: Cascade)
+  customerReadAt DateTime?
+  masterReadAt   DateTime?
+  // порушення правил чату: контакти або перенесення розмови в месенджери; 3 поспіль = чат закрито на добу
+  customerStrikes      Int       @default(0)
+  masterStrikes        Int       @default(0)
+  customerBlockedUntil DateTime?
+  masterBlockedUntil   DateTime?
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+  messages       ChatMessage[]
+
+  @@unique([customerId, masterId])
+}
+
+model ChatMessage {
+  id         String   @id @default(cuid())
+  chatId     String
+  chat       Chat     @relation(fields: [chatId], references: [id], onDelete: Cascade)
+  senderRole Role
+  text       String
+  masked     Boolean  @default(false) // у тексті були контакти, їх замінено
+  offsite    Boolean  @default(false) // пропозиція перейти в месенджер чи соцмережу
+  createdAt  DateTime @default(now())
+
+  @@index([chatId, createdAt])
+}
+
+// Дружба двох замовників. Зберігається один рядок на пару: userAId < userBId.
+model Friendship {
+  id        String   @id @default(cuid())
+  userAId   String
+  userA     User     @relation("FriendA", fields: [userAId], references: [id], onDelete: Cascade)
+  userBId   String
+  userB     User     @relation("FriendB", fields: [userBId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@unique([userAId, userBId])
+  @@index([userBId])
+}

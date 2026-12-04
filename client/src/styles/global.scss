@@ -1,0 +1,178 @@
+@use 'tokens' as *;
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 88px;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  font-family: $font-body;
+  font-size: 17px;
+  line-height: 1.5;
+  color: $ink;
+  background: $bg;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  font-variant-numeric: tabular-nums;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: $font-heading;
+  color: $navy;
+  line-height: 1.15;
+  font-weight: 600;
+  margin: 0 0 0.5em;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  letter-spacing: -0.01em;
+}
+h2 {
+  font-size: clamp(1.6rem, 3.2vw, 2.4rem);
+}
+h3 {
+  font-size: 1.25rem;
+}
+
+p {
+  margin: 0 0 1em;
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+// Не менше 16px, щоб iOS не збільшував сторінку при фокусі
+input,
+select,
+textarea {
+  font-size: 16px;
+}
+
+button {
+  touch-action: manipulation;
+}
+
+// поля вводу показують фокус темною рамкою, без зовнішнього кільця
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 3px solid $amber;
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: max(20px, env(safe-area-inset-left), env(safe-area-inset-right));
+
+  @media (min-width: 768px) {
+    padding-inline: 32px;
+  }
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -60px;
+  z-index: 100;
+  padding: 12px 16px;
+  background: $navy;
+  color: #fff;
+  border-radius: 8px;
+  &:focus {
+    top: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+// Вміст займає щонайменше весь екран під шапкою, тож футер завжди нижче першого екрана
+:root {
+  --header-h: calc(69px + env(safe-area-inset-top));
+}
+
+#main {
+  min-height: calc(100dvh - var(--header-h));
+  padding-bottom: 96px;
+}
+
+// Скролбари: тонкий заокруглений повзунок у кольорі navy, без сірої доріжки.
+// Chrome, Edge, Safari малюють через ::-webkit-scrollbar, Firefox через стандартні властивості.
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  border: 3px solid transparent;
+  border-radius: 999px;
+  background: rgb(20 33 61 / 0.28) padding-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: rgb(20 33 61 / 0.5);
+}
+::-webkit-scrollbar-thumb:active {
+  background-color: $navy;
+}
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+@supports (-moz-appearance: none) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(20 33 61 / 0.32) transparent;
+  }
+}

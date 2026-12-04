@@ -1,0 +1,77 @@
+@use '@/styles/tokens' as *;
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 12px 24px;
+  border-radius: 10px;
+  border: 1.5px solid transparent;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    transform 160ms $ease-out,
+    background-color 160ms ease,
+    border-color 160ms ease;
+
+  &:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
+  }
+}
+
+.primary {
+  background: $amber;
+  color: $navy;
+  @include hover {
+    background: $amber-2;
+    transform: translateY(-1px);
+  }
+}
+
+.dark {
+  background: $navy;
+  color: #fff;
+  @include hover {
+    background: $navy-2;
+    transform: translateY(-1px);
+  }
+}
+
+.secondary {
+  background: transparent;
+  color: $navy;
+  border-color: rgb(20 33 61 / 0.25);
+  @include hover {
+    border-color: $navy;
+    transform: translateY(-1px);
+  }
+}
+
+.onDark {
+  background: transparent;
+  color: #fff;
+  border-color: rgb(255 255 255 / 0.4);
+  @include hover {
+    border-color: #fff;
+  }
+}
+
+.block {
+  width: 100%;
+}
+
+.sm {
+  min-height: 44px;
+  padding: 8px 16px;
+  font-size: 15px;
+}

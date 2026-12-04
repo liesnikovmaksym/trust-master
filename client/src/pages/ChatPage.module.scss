@@ -1,0 +1,487 @@
+@use '@/styles/tokens' as *;
+
+// Чат займає висоту вікна під шапкою, щоб поле вводу завжди було видно
+.page {
+  padding: 0;
+
+  @include lg {
+    padding: 24px 0 48px;
+  }
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  height: calc(100dvh - var(--header-h));
+  padding-inline: 0;
+
+  @include lg {
+    grid-template-columns: 300px 1fr;
+    height: calc(100dvh - var(--header-h) - 72px);
+    min-height: 520px;
+    padding-inline: 20px;
+    border-radius: $radius;
+  }
+
+  // на телефоні або список, або розмова
+  @media (max-width: #{$bp-lg - 1px}) {
+    &[data-open='true'] .list {
+      display: none;
+    }
+    &[data-open='false'] .pane {
+      display: none;
+    }
+  }
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 20px 12px;
+  background: $surface;
+  overflow-y: auto;
+
+  @include lg {
+    border: 1px solid $line;
+    border-radius: $radius 0 0 $radius;
+  }
+
+  h1 {
+    margin: 0 8px 12px;
+    font-size: 1.5rem;
+  }
+  ul {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+}
+
+.empty {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  margin: 0 8px;
+  color: $muted;
+
+  p {
+    margin: 0;
+  }
+}
+
+.item {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  padding: 10px 8px;
+  border-radius: $radius-sm;
+  color: inherit;
+  text-decoration: none;
+  transition: background-color 160ms ease;
+
+  @include hover {
+    background: $bg;
+  }
+  &[aria-current='page'] {
+    background: $surface-2;
+  }
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: $navy;
+  color: #fff;
+  font-family: $font-heading;
+  font-weight: 700;
+}
+
+.itemBody {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2px;
+  min-width: 0;
+}
+
+.itemTop {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+
+  strong {
+    min-width: 0;
+    overflow: hidden;
+    color: $ink;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  time {
+    flex-shrink: 0;
+    color: $muted;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.itemSub {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: $muted;
+  font-size: 14px;
+
+  > span {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+.unread {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: $amber;
+  color: $navy;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.pane {
+  display: flex;
+  min-height: 0;
+  background: $bg;
+
+  @include lg {
+    border: 1px solid $line;
+    border-left: 0;
+    border-radius: 0 $radius $radius 0;
+    background: #fbfaf7;
+  }
+}
+
+.placeholder {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 8px;
+  width: 100%;
+  margin: 0;
+  color: $muted;
+
+  p {
+    margin: 0;
+  }
+}
+
+.chat {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 0;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background: $surface;
+  border-bottom: 1px solid $line;
+
+  @include lg {
+    padding: 14px 20px;
+    border-radius: 0 $radius 0 0;
+  }
+}
+
+.backLink {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin-left: -8px;
+  border-radius: 50%;
+  color: $navy;
+
+  @include lg {
+    display: none;
+  }
+}
+
+.headWho {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+
+  a {
+    color: $navy;
+    text-decoration: none;
+  }
+  strong {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  small {
+    overflow: hidden;
+    color: $muted;
+    font-size: 13px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+.messages {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  min-height: 0;
+  padding: 16px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  @include lg {
+    padding: 20px 24px;
+  }
+}
+
+.rules {
+  display: flex;
+  gap: 10px;
+  align-self: center;
+  max-width: 520px;
+  margin-bottom: 12px;
+  padding: 12px 14px;
+  border-radius: $radius-sm;
+  background: $surface;
+  border: 1px solid $line;
+  color: $muted;
+  font-size: 14px;
+  line-height: 1.45;
+
+  svg {
+    flex-shrink: 0;
+    margin-top: 1px;
+    color: $navy;
+  }
+  p {
+    margin: 0;
+  }
+}
+
+.msgWrap {
+  display: flex;
+  flex-direction: column;
+}
+
+.day {
+  align-self: center;
+  margin: 12px 0 8px;
+  color: $muted;
+  font-size: 13px;
+}
+
+.msg {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: 2px 10px;
+  align-self: flex-start;
+  max-width: min(78%, 520px);
+  padding: 8px 12px;
+  border-radius: 16px 16px 16px 4px;
+  background: $surface;
+  border: 1px solid $line;
+  color: $ink;
+
+  p {
+    flex: 1 1 auto;
+    margin: 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  time {
+    color: $muted;
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  &[data-mine='true'] {
+    align-self: flex-end;
+    border-color: $navy;
+    border-radius: 16px 16px 4px 16px;
+    background: $navy;
+    color: #fff;
+
+    time {
+      color: rgb(255 255 255 / 0.65);
+    }
+  }
+}
+
+.masked {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+  margin: 4px 4px 0;
+  color: $warn;
+  font-size: 13px;
+
+  &[data-mine='true'] {
+    align-self: flex-end;
+  }
+}
+
+.seen {
+  align-self: flex-end;
+  margin: 2px 4px 0;
+  color: $muted;
+  font-size: 12px;
+}
+
+.composer {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+  background: $surface;
+  border-top: 1px solid $line;
+
+  @include lg {
+    padding: 12px 16px;
+    border-radius: 0 0 $radius 0;
+  }
+
+  textarea {
+    flex: 1;
+    min-height: 44px;
+    max-height: 140px;
+    padding: 10px 14px;
+    border: 1.5px solid $line;
+    border-radius: 22px;
+    background: $bg;
+    color: $ink;
+    font: inherit;
+    font-size: 16px; // 16px, щоб iOS не збільшував сторінку при фокусі
+    line-height: 1.4;
+    resize: none;
+    transition: border-color 160ms ease, background-color 160ms ease;
+
+    &:focus {
+      outline: none;
+      border-color: $navy;
+      background: $surface;
+    }
+  }
+}
+
+.send {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: $amber;
+  color: $navy;
+  cursor: pointer;
+  transition: background-color 160ms ease, transform 160ms $ease-out;
+
+  &:active:not(:disabled) {
+    transform: scale(0.94);
+  }
+  &:disabled {
+    background: $surface-2;
+    color: $muted;
+    cursor: default;
+  }
+}
+
+.error {
+  margin: 0;
+  padding: 0 16px 8px;
+  background: $surface;
+  color: #b3261e;
+  font-size: 14px;
+}
+
+.narrowOnly {
+  @include lg {
+    display: none;
+  }
+}
+.wideOnly {
+  display: none;
+  @include lg {
+    display: inline;
+  }
+}
+
+// загальний відступ знизу під мобільну панель тут не потрібен: чат сам займає екран
+:global(#main):has(.page) {
+  padding-bottom: 0;
+}
+
+// Попередження за порушення правил чату і стан, коли чат призупинено
+.warning,
+.blocked {
+  display: flex;
+  gap: 10px;
+  padding: 12px 16px;
+  border-top: 1px solid $line;
+  font-size: 14px;
+  line-height: 1.45;
+
+  svg {
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  p {
+    margin: 0;
+  }
+}
+
+.warning {
+  background: $warn-bg;
+  color: $warn;
+}
+
+.blocked {
+  padding-bottom: calc(14px + env(safe-area-inset-bottom));
+  background: $surface-2;
+  color: $ink;
+
+  svg {
+    color: $navy;
+  }
+  @include lg {
+    border-radius: 0 0 $radius 0;
+  }
+}
+
+// глобальний .wrap дає бічні відступи; на телефоні й планшеті чат іде від краю до краю
+@media (max-width: #{$bp-lg - 1px}) {
+  .page .layout {
+    padding-inline: 0;
+  }
+}

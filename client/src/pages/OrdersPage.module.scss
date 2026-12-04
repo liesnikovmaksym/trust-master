@@ -1,0 +1,144 @@
+@use '@/styles/tokens' as *;
+
+.list {
+  display: grid;
+  gap: 12px;
+}
+
+.item {
+  position: relative;
+  display: grid;
+  gap: 8px;
+  padding: 20px;
+  background: $surface;
+  border: 1px solid $line;
+  border-radius: $radius;
+  transition:
+    transform 200ms $ease-out,
+    box-shadow 200ms $ease-out;
+  @include md {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+  }
+  @include hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgb(20 33 61 / 0.07);
+  }
+
+  a {
+    font-family: $font-heading;
+    font-size: 1.15rem;
+    color: $navy;
+    text-decoration: none;
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+    }
+  }
+}
+
+.timeline {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    position: relative;
+    display: grid;
+    grid-template-columns: 28px 1fr;
+    gap: 16px;
+    padding-bottom: 24px;
+
+    &:not(:last-child)::before {
+      content: '';
+      position: absolute;
+      left: 13px;
+      top: 28px;
+      bottom: 0;
+      width: 2px;
+      background: $line;
+    }
+  }
+  i {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 2px solid $line;
+    background: $surface;
+  }
+  strong {
+    display: block;
+    color: $muted;
+  }
+  span {
+    font-size: 15px;
+    color: $muted;
+  }
+
+  .done {
+    i {
+      background: $ok;
+      border-color: $ok;
+      color: #fff;
+    }
+    strong {
+      color: $ink;
+    }
+    &::before {
+      background: $ok !important;
+    }
+  }
+  .now {
+    i {
+      border-color: $amber;
+      background: rgb(232 163 23 / 0.18);
+    }
+    strong {
+      color: $navy;
+    }
+  }
+}
+
+.layout {
+  display: grid;
+  gap: 24px;
+  @include lg {
+    grid-template-columns: 1fr 360px;
+    align-items: start;
+  }
+}
+
+.notice {
+  display: flex;
+  gap: 12px;
+  padding: 16px 20px;
+  border-radius: $radius;
+  margin-bottom: 20px;
+
+  svg {
+    flex: none;
+    margin-top: 2px;
+  }
+}
+
+.ok {
+  background: $ok-bg;
+  color: #1d5a37;
+}
+
+.warn {
+  background: $warn-bg;
+  color: #6b4508;
+}
+
+.phone {
+  font-family: $font-heading;
+  font-size: 1.6rem;
+  color: $navy;
+  letter-spacing: 0.04em;
+}

@@ -1,0 +1,248 @@
+@use '@/styles/tokens' as *;
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+.hero {
+  display: flex;
+  align-items: center;
+  min-height: calc(100dvh - 69px);
+  padding: 40px 0 56px;
+}
+
+.heroGrid {
+  display: grid;
+  gap: 40px;
+  align-items: center;
+  @include lg {
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 56px;
+  }
+}
+
+.heroText {
+  animation: enter 520ms $ease-out both;
+}
+
+.heroVisual {
+  animation: enter 620ms $ease-out 120ms both;
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin: 0 0 28px;
+  padding: 0;
+  list-style: none;
+  color: $ink;
+  font-weight: 600;
+
+  li {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  svg {
+    color: $ok;
+  }
+}
+
+.search {
+  display: grid;
+  gap: 12px;
+  padding: 12px;
+  background: $surface;
+  border: 1px solid $line;
+  border-radius: 20px;
+  box-shadow: 0 8px 24px rgb(20 33 61 / 0.06);
+  @include md {
+    grid-template-columns: 1fr 1fr auto;
+  }
+
+  select {
+    border-color: transparent;
+    background-color: $bg;
+  }
+}
+
+// Фрагмент інтерфейсу угоди
+.deal {
+  padding: 24px;
+  background: $surface;
+  border: 1px solid $line;
+  border-radius: 20px;
+  box-shadow: 0 16px 40px rgb(20 33 61 / 0.08);
+}
+
+.dealHead {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+  font-size: 14px;
+  color: $muted;
+}
+
+.dealTitle {
+  font-family: $font-heading;
+  font-size: 1.3rem;
+  color: $navy;
+  margin-bottom: 16px;
+}
+
+.ba {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 16px;
+
+  figure {
+    position: relative;
+    margin: 0;
+    aspect-ratio: 4 / 3;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  span {
+    position: absolute;
+    left: 8px;
+    top: 8px;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: rgb(255 255 255 / 0.9);
+    font-size: 12px;
+    font-weight: 600;
+    color: $navy;
+  }
+}
+
+.timeline {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 16px 0 0;
+  list-style: none;
+  border-top: 1px solid $line;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 15px;
+    color: $muted;
+  }
+  i {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 2px solid $line;
+  }
+  .done {
+    color: $ink;
+    i {
+      background: $ok;
+      border-color: $ok;
+      color: #fff;
+    }
+  }
+  .now {
+    color: $navy;
+    font-weight: 600;
+    i {
+      border-color: $amber;
+      background: rgb(232 163 23 / 0.15);
+    }
+  }
+}
+
+.cats {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(2, 1fr);
+  @include md {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.cat {
+  display: grid;
+  gap: 4px;
+  padding: 24px;
+  min-height: 132px;
+  align-content: end;
+  background: $surface;
+  border: 1px solid $line;
+  border-radius: $radius;
+  text-decoration: none;
+  transition:
+    transform 200ms $ease-out,
+    border-color 200ms ease,
+    box-shadow 200ms ease;
+
+  svg {
+    color: $navy;
+    margin-bottom: auto;
+  }
+  strong {
+    font-family: $font-heading;
+    font-size: 1.15rem;
+    color: $navy;
+  }
+  small {
+    color: $muted;
+    font-size: 14px;
+  }
+
+  @include hover {
+    transform: translateY(-2px);
+    border-color: $amber;
+    box-shadow: 0 10px 24px rgb(20 33 61 / 0.07);
+  }
+  &:active {
+    transform: scale(0.98);
+  }
+}
+
+.statusRow {
+  display: grid;
+  gap: 16px;
+  @include md {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.bandGrid {
+  display: grid;
+  gap: 32px;
+  align-items: center;
+  @include lg {
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+  }
+}
+
+.bandList {
+  display: grid;
+  gap: 12px;
+  margin: 24px 0 28px;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    gap: 12px;
+  }
+  svg {
+    flex: none;
+    color: $amber;
+    margin-top: 2px;
+  }
+}

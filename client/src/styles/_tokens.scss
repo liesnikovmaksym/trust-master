@@ -1,0 +1,46 @@
+// Палітра бренду TrustMaster
+$navy: #14213d;
+$navy-2: #22325a;
+$amber: #e8a317;
+$amber-2: #f3c35a;
+$bg: #f7f5f0;
+$surface: #ffffff;
+$surface-2: #efece4;
+$ink: #18202f;
+$muted: #5b6474;
+$line: #e2ded4;
+$ok: #2e7d4f;
+$ok-bg: #e7f3ec;
+$warn: #a2610b;
+$warn-bg: #fbf0dc;
+
+$radius: 14px;
+$radius-sm: 10px;
+
+$font-heading: Cambria, 'Noto Serif', Georgia, serif;
+$font-body: Calibri, Carlito, 'Segoe UI', system-ui, -apple-system, sans-serif;
+
+$ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+
+$bp-md: 768px;
+$bp-lg: 1024px;
+
+@mixin hover {
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      @content;
+    }
+  }
+}
+
+@mixin md {
+  @media (min-width: $bp-md) {
+    @content;
+  }
+}
+
+@mixin lg {
+  @media (min-width: $bp-lg) {
+    @content;
+  }
+}

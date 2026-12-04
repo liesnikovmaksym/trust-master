@@ -1,0 +1,114 @@
+@use '@/styles/tokens' as *;
+
+.card {
+  position: relative;
+  display: grid;
+  gap: 16px;
+  padding: 24px;
+  background: $surface;
+  border: 1px solid $line;
+  border-radius: $radius;
+  transition:
+    transform 200ms $ease-out,
+    box-shadow 200ms $ease-out,
+    border-color 200ms ease;
+
+  @include hover {
+    transform: translateY(-2px);
+    border-color: rgb(20 33 61 / 0.2);
+    box-shadow: 0 12px 28px rgb(20 33 61 / 0.08);
+  }
+  &:active {
+    transform: scale(0.99);
+  }
+}
+
+.top {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.avatar {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: $surface-2;
+  color: $navy;
+  font-family: $font-heading;
+  font-weight: 600;
+  font-size: 18px;
+}
+
+.name {
+  margin: 0;
+  font-size: 1.2rem;
+
+  a {
+    text-decoration: none;
+    // Уся картка клікабельна
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: $radius;
+    }
+  }
+}
+
+.meta {
+  color: $muted;
+  font-size: 15px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 0;
+}
+
+.stat {
+  padding: 12px 12px;
+  border-radius: $radius-sm;
+  background: $bg;
+
+  dt {
+    font-size: 13px;
+    color: $muted;
+  }
+  dd {
+    margin: 2px 0 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    color: $navy;
+    font-size: 17px;
+  }
+}
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px solid $line;
+  font-size: 15px;
+  color: $muted;
+
+  strong {
+    color: $ink;
+    font-size: 17px;
+  }
+}
