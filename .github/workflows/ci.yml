@@ -1,0 +1,22 @@
+# CI: при кожному push і pull request у main перевіряє, що проєкт ставиться, проходить перевірку типів і збирається.
+# Render (render.yaml, autoDeployTrigger: checksPass) викладає новий коміт лише після успішної перевірки.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Типи і збірка (prisma generate, tsc, vite build)
+        run: npm run build

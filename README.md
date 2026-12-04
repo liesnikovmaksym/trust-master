@@ -69,15 +69,26 @@ npm run dev
 
 ## Хостинг (Render)
 
-У репозиторії є `render.yaml`: один вебсервіс, що роздає і API, і зібраний клієнт, та база PostgreSQL.
+Робоча версія: https://trustmaster.onrender.com
+
+- Перевірка API: https://trustmaster.onrender.com/api/health
+- Посилання для учасника тесту: https://trustmaster.onrender.com/?p=P1
+- Результати: https://trustmaster.onrender.com/results?key=<RESULTS_KEY>, ключ у Render: сервіс trustmaster > Environment > `RESULTS_KEY`.
+
+У репозиторії є `render.yaml`: один вебсервіс, що роздає і API, і зібраний клієнт, та база PostgreSQL. Як розгорнути з нуля:
 
 1. Увійти на https://render.com через GitHub.
-2. New > Blueprint, вибрати репозиторій `trust-master`, натиснути Apply.
+2. New > Blueprint, вибрати репозиторій `trust-master`, вписати назву (наприклад `trustmaster`), натиснути Deploy Blueprint.
 3. Дочекатися збірки (кілька хвилин). Посилання на сайт буде на сторінці сервісу `trustmaster`.
 
-Під час старту сервер сам застосовує міграції, а порожню базу заповнює демо-даними (`seed.ts --if-empty`). Ключ до `/results` Render генерує сам: Environment > `RESULTS_KEY`.
+Під час старту сервер сам застосовує міграції, а порожню базу заповнює демо-даними (`seed.ts --if-empty`). Ключ до `/results` Render генерує сам.
 
 На безкоштовному плані сервіс засинає після 15 хвилин без запитів, перше відкриття після цього триває до хвилини. Безкоштовна база Render має обмежений строк дії, дату видно на її сторінці.
+
+## CI/CD
+
+- **CI** (`.github/workflows/ci.yml`): на кожен push і pull request у `main` GitHub Actions ставить залежності (`npm ci`) і запускає `npm run build`: генерацію Prisma, перевірку типів сервера й клієнта і збірку. Результат видно у вкладці Actions репозиторію й позначкою біля коміту.
+- **CD** (Render): після успішного CI Render сам збирає й викладає новий коміт з `main` (`autoDeployTrigger: checksPass` у `render.yaml`). Якщо CI впав, на сайті лишається попередня версія. Нові міграції застосовуються при старті.
 
 ## Інші команди
 
@@ -141,6 +152,6 @@ npx tsx prisma/seed.ts --friends-demo
 
 - Посилання для учасника: `http://localhost:5180/?p=P1` (P2, P3 ...). Новий код починає нову сесію, `?reset=1` теж.
 - Порядок майстрів у каталозі перемішується окремо для кожної сесії.
-- Результати: `http://localhost:5180/results?key=<RESULTS_KEY з server/.env>`, там же CSV.
+- Результати локально: `http://localhost:5180/results?key=<RESULTS_KEY з server/.env>`, там же CSV.
 - Перед справжніми тестами очистити тестові сесії: `npm run db:seed` (перезаписує майстрів і видаляє всі сесії й замовлення).
 - Порти dev: клієнт 5180, API 3001 (`API_PORT` у `server/.env`). На хостингу сервер бере `PORT` і сам роздає зібраний клієнт.

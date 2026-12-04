@@ -9,6 +9,8 @@ services:
     buildCommand: npm ci --include=dev && npm run build
     startCommand: npm run start:prod -w server
     healthCheckPath: /api/health
+    # новий коміт у main викладається лише після успішного CI на GitHub
+    autoDeployTrigger: checksPass
     envVars:
       - key: NODE_ENV
         value: production
