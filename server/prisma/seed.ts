@@ -1,5 +1,8 @@
 import { PrismaClient } from '@prisma/client';
 import { randomBytes, scryptSync } from 'node:crypto';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 const prisma = new PrismaClient();
 
@@ -39,14 +42,14 @@ const masters: MasterSeed[] = [
       ['Санвузол 2,8 м², підлога і стіни', 'Харківський масив', 12400, true, 58, 4, 'Затягнули на два дні через матеріал, але якість добра.', true],
       ['Ванна 5 м², керамограніт', 'Березняки', 18900, true, 81, 5, 'Порадив кращу гідроізоляцію, хоча це не входило в кошторис.'],
       ['Душова зона з трапом', 'Дарниця', 14300, true, 104, 5, 'Трап і ухил зроблені правильно, вода не стоїть.'],
-      ['Плитка на балконі', 'Осокорки', 7800, true, 133, 4, 'Нормально, без претензій.'],
+      ['Плитка на балконі', 'Осокорки', 7800, true, 133, 4, 'Взяв морозостійку плитку і клей, як для вулиці. Терміни зсунулись на день.'],
       ['Ванна кімната 3,9 м²', 'Позняки', 15100, true, 160, 5, 'Другий раз наймаю, все так само акуратно.', true],
       ['Підлога в коридорі, керамограніт', 'Дарниця', 9600, true, 188, 5, null],
       ['Ванна 6 м², великий формат 60×120', 'Лівобережна', 24500, true, 215, 5, 'Великі плити поклав без перепадів.'],
       ['Кухонний фартух', 'Березняки', 5400, true, 240, 4, 'Добре, але хотілося б швидшої відповіді в чаті.'],
       ['Санвузол під ключ', 'Харківський масив', 13700, true, 268, 5, 'Все за кошторисом, без доплат.'],
-      ['Ванна 4 м²', 'Дарниця', 15900, true, 296, 5, 'Рекомендую.'],
-      ['Плитка в передпокої', 'Осокорки', 8100, true, 322, 5, 'Швидко і чисто.', true],
+      ['Ванна 4 м²', 'Дарниця', 15900, true, 296, 5, 'Розклав плитку так, що підрізки біля дверей не видно. Рекомендую.'],
+      ['Плитка в передпокої', 'Осокорки', 8100, true, 322, 5, 'Два дні роботи, після себе вимив підлогу. Беру вже вдруге.', true],
       ['Ванна 5,2 м², мозаїка в ніші', 'Позняки', 19800, true, 350, 5, 'Мозаїка в ніші вийшла дуже акуратно.'],
     ],
   },
@@ -81,10 +84,10 @@ const masters: MasterSeed[] = [
     bio: 'Розводка труб, заміна стояків, встановлення сантехніки й бойлерів.',
     deals: [
       ['Заміна стояка і розводка у ванній', 'Поділ', 9800, true, 9, 5, 'Приїхав вчасно, все пояснив.'],
-      ['Встановлення бойлера', 'Шулявка', 2600, true, 40, 5, 'Швидко.'],
-      ['Інсталяція і підвісний унітаз', 'Лук\'янівка', 4300, true, 71, 4, 'Добре.'],
+      ['Встановлення бойлера', 'Шулявка', 2600, true, 40, 5, 'Встановив за дві години, показав, як зливати воду і де запобіжний клапан.'],
+      ['Інсталяція і підвісний унітаз', 'Лук\'янівка', 4300, true, 71, 4, 'Інсталяція стоїть рівно, не хитається. Мінус: приїхав на годину пізніше.'],
       ['Розводка кухні', 'Поділ', 5200, false, 120],
-      ['Заміна змішувачів', 'Шулявка', 1500, true, 160, 5, 'Рекомендую.', true],
+      ['Заміна змішувачів', 'Шулявка', 1500, true, 160, 5, 'Вже вдруге звертаюсь. Поміняв обидва змішувачі й підтягнув сифон без доплати.', true],
     ],
   },
   {
@@ -93,9 +96,9 @@ const masters: MasterSeed[] = [
     bio: 'Електропроводка в квартирах, щитки, освітлення. Працюю за проєктом і з актом.',
     deals: [
       ['Заміна проводки в однокімнатній', 'Печерськ', 28500, true, 21, 5, 'Склав схему, все підписано в щитку.'],
-      ['Новий щиток і автомати', 'Звіринець', 7400, true, 63, 5, 'Акуратно.'],
+      ['Новий щиток і автомати', 'Звіринець', 7400, true, 63, 5, 'Кожен автомат підписав, у щитку порядок. Залишив схему груп.'],
       ['Точкове освітлення у вітальні', 'Печерськ', 5600, true, 110, 4, 'Добре, трохи затягнули з початком.'],
-      ['Розетки на кухні', 'Липки', 3200, true, 170, 5, 'Швидко.'],
+      ['Розетки на кухні', 'Липки', 3200, true, 170, 5, 'Шість розеток над стільницею, окрема лінія під духовку. Пил за собою прибрав.'],
     ],
   },
   {
@@ -104,9 +107,9 @@ const masters: MasterSeed[] = [
     bio: 'Шпаклювання, фарбування стін і стель, декоративна штукатурка.',
     deals: [
       ['Фарбування двокімнатної квартири', 'Соломʼянка', 26000, true, 14, 5, 'Ідеальні стіни, ніяких розводів.'],
-      ['Декоративна штукатурка в коридорі', 'Чоколівка', 9800, true, 66, 5, 'Дуже гарно.'],
+      ['Декоративна штукатурка в коридорі', 'Чоколівка', 9800, true, 66, 5, 'Перед роботою зробила пробний шматок, щоб я обрала фактуру. Вийшло дуже гарно.'],
       ['Стелі в трьох кімнатах', 'Соломʼянка', 12600, false, 118],
-      ['Дитяча кімната', 'Відрадний', 7200, true, 175, 5, 'Все вчасно.', true],
+      ['Дитяча кімната', 'Відрадний', 7200, true, 175, 5, 'Підібрала безпечну фарбу без запаху, закінчила на день раніше.', true],
     ],
   },
   {
@@ -115,7 +118,7 @@ const masters: MasterSeed[] = [
     bio: 'Ламінат, вінілова підлога, плінтуси, вирівнювання стяжки.',
     deals: [
       ['Ламінат у двох кімнатах, 38 м²', 'Троєщина', 11400, true, 25, 4, 'Добре, але плінтуси довелося доробляти.'],
-      ['Вініл на кухні', 'Виноградар', 6300, true, 90, 5, 'Швидко і чисто.'],
+      ['Вініл на кухні', 'Виноградар', 6300, true, 90, 5, 'Вирівняв основу перед вінілом, тепер стики не видно. Все чисто.'],
       ['Ламінат у спальні', 'Троєщина', 5100, false, 140],
     ],
   },
@@ -126,7 +129,7 @@ const masters: MasterSeed[] = [
     deals: [
       ['Перегородка з дверним прорізом', 'Виноградар', 8900, true, 33, 5, 'Рівно, міцно, без тріщин.'],
       ['Дворівнева стеля з підсвіткою', 'Мінський масив', 15700, true, 95, 4, 'Гарно, трохи пилу лишилось.'],
-      ['Короб під інсталяцію', 'Виноградар', 3400, true, 150, 5, 'Добре.'],
+      ['Короб під інсталяцію', 'Виноградар', 3400, true, 150, 5, 'Короб з вологостійкого гіпсокартону, лишив ревізійний люк, як просили.'],
     ],
   },
   {
@@ -140,8 +143,8 @@ const masters: MasterSeed[] = [
     star: 4.6, ext: 11, years: 5, priceFrom: 350, unit: 'точка', resp: 2, tail: '48', joinedDaysAgo: 150,
     bio: 'Розетки, вимикачі, освітлення, підключення техніки.',
     deals: [
-      ['Підключення варильної поверхні', 'Лівобережна', 1200, true, 20, 5, 'Швидко.'],
-      ['Освітлення у ванній', 'Русанівка', 2900, true, 85, 4, 'Добре.'],
+      ['Підключення варильної поверхні', 'Лівобережна', 1200, true, 20, 5, 'Перевірив переріз кабелю й поставив окремий автомат, бо старий не витримав би.'],
+      ['Освітлення у ванній', 'Русанівка', 2900, true, 85, 4, 'Вологозахищені світильники стоять рівно. Один довелося перевішувати, бо зміщений.'],
     ],
   },
   {
@@ -161,6 +164,32 @@ const visualFor: Record<string, string> = {
 };
 
 const day = 24 * 60 * 60 * 1000;
+
+// Фото до і після для демо-угод: справжні фото ремонтів з Wikimedia Commons (ліцензії й автори в demo-photos/CREDITS.md).
+// Це не фото робіт цих майстрів: вони лише показують, як виглядає угода з фотозвітом.
+const photoDir = path.join(path.dirname(fileURLToPath(import.meta.url)), 'demo-photos');
+const photoPool = (cat: string, phase: 'before' | 'after') =>
+  fs.existsSync(photoDir) ? fs.readdirSync(photoDir).filter((f) => f.startsWith(`${cat}-${phase}-`) && f.endsWith('.jpg')).sort() : [];
+const readPhoto = (file: string) => ({ mime: 'image/jpeg', data: fs.readFileSync(path.join(photoDir, file)) });
+// фото для етапу: по черзі з пулу категорії, щоб сусідні угоди не повторювались
+let photoTurn = 0;
+const stagePhoto = (cat: string, phase: 'BEFORE' | 'AFTER', turn = photoTurn++) => {
+  const list = photoPool(cat, phase === 'BEFORE' ? 'before' : 'after');
+  return list.length ? [{ phase, ...readPhoto(list[turn % list.length]) }] : [];
+};
+
+// Текст акта за категорією робіт
+const actFor: Record<string, { steps: string[]; materials: string; warranty: number }> = {
+  tile: { steps: ['Демонтаж старого покриття', 'Вирівнювання й гідроізоляція основи', 'Укладання плитки, затирка швів'], materials: 'Клей Ceresit CM 17, затирка Mapei Ultracolor, гідроізоляція Ceresit CL 51', warranty: 12 },
+  plumbing: { steps: ['Перекриття води, демонтаж старого обладнання', 'Монтаж труб і з’єднань', 'Встановлення обладнання, перевірка тиском'], materials: 'Труби PPR, фітинги, крани кульові', warranty: 12 },
+  electric: { steps: ['Знеструмлення, перевірка наявної лінії', 'Прокладання кабелю, монтаж автоматів і точок', 'Вимірювання опору ізоляції, підключення'], materials: 'Кабель ВВГнг 3×2,5, автомати, підрозетники', warranty: 24 },
+  paint: { steps: ['Захист підлоги й меблів, ремонт тріщин', 'Шпаклювання й шліфування', 'Грунтування, фарбування у два шари'], materials: 'Шпаклівка Knauf, грунт глибокого проникнення, фарба Caparol', warranty: 6 },
+  floor: { steps: ['Перевірка й вирівнювання основи', 'Підкладка й укладання покриття', 'Монтаж плінтусів і порогів'], materials: 'Підкладка 3 мм, плінтус МДФ, пороги', warranty: 12 },
+  drywall: { steps: ['Розмітка й монтаж металевого каркаса', 'Обшивка гіпсокартоном', 'Армування швів, шпаклювання'], materials: 'Профіль CD/UD, гіпсокартон Knauf, стрічка армувальна', warranty: 12 },
+};
+
+// Анонімні замовники демо-угод: у профілі майстра не показуються, у кабінеті майстра видно лише імʼя
+const pastCustomers = ['Ірина', 'Василь', 'Марина', 'Олег', 'Тетяна', 'Богдан', 'Людмила', 'Павло'];
 const now = Date.now();
 
 // Демо-акаунти: два замовники і по акаунту на кожного майстра. Пароль у всіх demo1234.
@@ -221,7 +250,11 @@ async function createDemoOrders(email: string, list: DemoOrder[], share = false)
             { kind: 'CREATED', createdAt: at(96) },
             { kind: 'PAID', text: `Оплачено ${grn(d.price + fee)}, кошти утримуються до підписання акта`, createdAt: at(95.9) },
             { kind: 'READY', text: 'Майстер підтвердив готовність приступити до роботи', createdAt: at(90) },
-            ...d.stages.map((text, i) => ({ kind: 'STAGE' as const, text, createdAt: at(60 - i * 30) })),
+            ...d.stages.map((text, i) => ({
+              kind: 'STAGE' as const, text, createdAt: at(60 - i * 30),
+              // перший етап з фото до, останній з фото після
+              photos: { create: [...(i === 0 ? stagePhoto(m.category.slug, 'BEFORE') : []), ...(i === d.stages.length - 1 ? stagePhoto(m.category.slug, 'AFTER') : [])] },
+            })),
             { kind: 'ACT_SUBMITTED', text: 'Майстер завершив роботу і надіслав акт виконаних робіт', createdAt: at(4) },
             { kind: 'ACT_CONFIRMED', text: 'Замовник підписав акт', createdAt: signed },
             { kind: 'PAYOUT', text: `Майстру виплачено ${grn(d.price)}`, createdAt: new Date(signed.getTime() + 1000) },
@@ -271,11 +304,67 @@ async function seedFriendsDemo() {
   console.log('seed: olena@demo.ua and petro@demo.ua are friends');
 }
 
+// Історія майстра. Угода, підтверджена оплатою, проходить увесь цикл: оплата, етапи з фото, акт, виплата.
+// Угода без підтвердження (розрахунок офлайн) лишається просто записом, без фото й акта.
+async function seedMasterDeals(masterId: string, m: MasterSeed, sessionId: string, customerIds: string[]) {
+  const tpl = actFor[m.cat];
+  for (const [i, [title, district, amount, confirmed, daysAgo, rating, review, repeat]] of m.deals.entries()) {
+    const signed = new Date(now - daysAgo * day);
+    const deal = {
+      masterId, title, district, amount, paymentConfirmed: confirmed, repeatClient: repeat ?? false,
+      visual: `${visualFor[m.cat]}-${i % 4}`,
+      reviewRating: confirmed ? rating ?? null : null,
+      reviewText: confirmed ? review ?? null : null,
+      completedAt: signed,
+    };
+    if (!confirmed) {
+      await prisma.completedDeal.create({ data: deal });
+      continue;
+    }
+    const at = (h: number) => new Date(signed.getTime() - h * 3_600_000);
+    const fee = Math.min(Math.round(amount * 0.05), 5000);
+    const turn = photoTurn++;
+    await prisma.order.create({
+      data: {
+        sessionId, masterId, customerId: customerIds[turn % customerIds.length], description: title,
+        price: amount, serviceFee: fee, total: amount + fee, paymentMethod: 'PLATFORM', status: 'COMPLETED',
+        createdAt: at(120), paidOutAt: signed,
+        updates: {
+          create: [
+            { kind: 'CREATED', createdAt: at(120) },
+            { kind: 'PAID', text: `Оплачено ${grn(amount + fee)}, кошти утримуються до підписання акта`, createdAt: at(119.9) },
+            { kind: 'READY', text: 'Майстер підтвердив готовність приступити до роботи', createdAt: at(100) },
+            { kind: 'STAGE', text: `${tpl.steps[0]}. Фото до початку робіт`, createdAt: at(72), photos: { create: stagePhoto(m.cat, 'BEFORE', turn) } },
+            { kind: 'STAGE', text: `${tpl.steps[2]}. Роботу завершено`, createdAt: at(8), photos: { create: stagePhoto(m.cat, 'AFTER', turn) } },
+            { kind: 'ACT_SUBMITTED', text: 'Майстер завершив роботу і надіслав акт виконаних робіт', createdAt: at(4) },
+            { kind: 'ACT_CONFIRMED', text: 'Замовник підписав акт', createdAt: signed },
+            { kind: 'PAYOUT', text: `Майстру виплачено ${grn(amount)}`, createdAt: new Date(signed.getTime() + 1000) },
+          ],
+        },
+        act: {
+          create: {
+            worksDone: [title, ...tpl.steps].join('\n'), materials: tpl.materials, amount, warrantyMonths: tpl.warranty,
+            submittedAt: at(4), confirmedAt: signed,
+          },
+        },
+        deal: { create: deal },
+      },
+    });
+  }
+}
+
 async function main() {
   if (process.argv.includes('--orders-only')) return seedDemoOrders();
   if (process.argv.includes('--friends-demo')) return seedFriendsDemo();
   // на хостингу сід запускається при кожному старті, але заповнює лише порожню базу
-  if (process.argv.includes('--if-empty') && (await prisma.master.count()) > 0) return console.log('seed: database not empty, skipped');
+  if (process.argv.includes('--if-empty') && (await prisma.master.count()) > 0) {
+    const hasPhotos = (await prisma.stagePhoto.count()) > 0;
+    const hasParticipants = (await prisma.testSession.count({ where: { participant: { not: null } } })) > 0;
+    if (hasPhotos || hasParticipants || !fs.existsSync(photoDir)) return console.log('seed: database not empty, skipped');
+    console.log('seed: old demo data without photos, reseeding');
+  }
+  await prisma.friendship.deleteMany();
+  await prisma.chat.deleteMany();
   await prisma.event.deleteMany();
   await prisma.completedDeal.deleteMany();
   await prisma.order.deleteMany();
@@ -285,6 +374,15 @@ async function main() {
   await prisma.completedDeal.deleteMany();
   await prisma.master.deleteMany();
   await prisma.category.deleteMany();
+
+  const pastSession = await prisma.testSession.create({ data: { seed: 0, userAgent: 'seed' } });
+  const pastIds: string[] = [];
+  for (const [i, name] of pastCustomers.entries()) {
+    const u = await prisma.user.create({
+      data: { role: 'CUSTOMER', name, email: `client${i + 1}@seed.local`, passwordHash: hash(randomBytes(12).toString('hex')), token: token() },
+    });
+    pastIds.push(u.id);
+  }
 
   const catIds: Record<string, string> = {};
   for (const c of categories) {
@@ -298,17 +396,9 @@ async function main() {
         verified: m.verified ?? true, starRating: m.star ?? null, externalReviews: m.ext ?? 0,
         yearsExperience: m.years, priceFrom: m.priceFrom, priceUnit: m.unit, bio: m.bio,
         responseHours: m.resp, phoneTail: m.tail, joinedAt: new Date(now - m.joinedDaysAgo * day),
-        deals: {
-          create: m.deals.map(([title, district, amount, confirmed, daysAgo, rating, review, repeat], i) => ({
-            title, district, amount, paymentConfirmed: confirmed, repeatClient: repeat ?? false,
-            visual: `${visualFor[m.cat]}-${i % 4}`,
-            reviewRating: confirmed ? rating ?? null : null,
-            reviewText: confirmed ? review ?? null : null,
-            completedAt: new Date(now - daysAgo * day),
-          })),
-        },
       },
     });
+    await seedMasterDeals(created.id, m, pastSession.id, pastIds);
     await prisma.user.create({
       data: { role: 'MASTER', name: m.name, email: `${m.slug.split('-')[0]}@demo.ua`, passwordHash: hash(DEMO_PASSWORD), token: token(), masterId: created.id },
     });
